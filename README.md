@@ -8,11 +8,15 @@ A console-based Rock-Paper-Scissors game written in C++ using clean code practic
 - **Game Statistics:** Shows total wins, losses, draws, and the overall game winner at the end.
 
 ## Requirements
-- Any C++ compiler (GCC, Clang, MSVC) supporting C++11 or later.
+- C++ compiler supporting C++11 or later.
+- Windows operating system.
 
 ## How to Compile and Run
 
-### On Linux / Termux
+### On Windows
+
+Using g++:
+
 ```bash
 g++ main.cpp -o rps_game
-./rps_game
+rps_game.exe
