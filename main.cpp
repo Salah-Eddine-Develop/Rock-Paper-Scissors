@@ -1,28 +1,43 @@
-#include <iostream>using namespace std;enum enSPS
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+enum enSPS
 {
     Stone = 1, Paper = 2, Scissors = 3
-};enum enWhoWinner
+};
+
+enum enWhoWinner
 {
     ComputerWin = 1, PlayerWin = 2, NoWinner = 3
-};struct stPlayer
+};
+
+struct stPlayer
 {
     short NumberWinPlay;
     short NumberLossPlay;
     short NumberDrawPlay;
     enSPS PlayerChoice;
-};struct stComputer
+};
+
+struct stComputer
 {
     short NumberWinCom;
     short NumberLossCom;
     short NumberDrawCom;
     enSPS ComputerChoice;
-};struct stGameResults
+};
+
+struct stGameResults
 {
     stPlayer Player;
     stComputer Computer;
     short Round;
     
-};short ReadHowManyRoundsWithRange(int From,int To)
+};
+
+short ReadHowManyRoundsWithRange(int From,int To)
 {
     short Round = 0;
 
@@ -34,7 +49,9 @@
     } while (Round < From || Round > To);
 
     return Round;
-}enSPS ReadChoicePlayer()
+}
+
+enSPS ReadChoicePlayer()
 {
     short Choice = 0;
     
@@ -46,16 +63,31 @@
     } while (Choice < 1 || Choice > 3);
 
     return (enSPS)Choice;
-}int RandomNumber(int From, int To)
+}
+
+int RandomNumber(int From, int To)
 {
     int randNum = rand() % (To - From + 1) + From;
 
     return randNum;
-}enSPS RandomComputerChoice()
+}
+
+enSPS RandomComputerChoice()
 {
     short CompChoice = RandomNumber(1, 3);
     return (enSPS)CompChoice;
-}enWhoWinner CheackWinner(enSPS CompChoice, enSPS PlayChoice)
+}
+
+string ChoiceToString(enSPS Choice) {
+    switch (Choice) {
+    case enSPS::Stone: return "Stone";
+    case enSPS::Paper: return "Paper";
+    case enSPS::Scissors: return "Scissors";
+    default: return "Unknown";
+    }
+}
+
+enWhoWinner CheackWinner(enSPS CompChoice, enSPS PlayChoice)
 {
     if (CompChoice==PlayChoice)
     {
@@ -69,7 +101,9 @@
     {
         return enWhoWinner::ComputerWin;
     }
-}string RoundWinner(enSPS CopChoice, enSPS PlayChoice,stGameResults &Game)
+}
+
+string RoundWinner(enSPS CopChoice, enSPS PlayChoice,stGameResults &Game)
 {
     switch (CheackWinner(CopChoice, PlayChoice))
     {
@@ -90,14 +124,18 @@
         Game.Computer.NumberDrawCom++;
         return "[No Winner]";
     }
-}void ShowRoundResult(enSPS CopChoice, enSPS PlayChoice,short NumberRound,string RoundResalt)
+}
+
+void ShowRoundResult(enSPS CompChoice, enSPS PlayChoice,short NumberRound,string RoundResalt)
 {
     cout << "\n_________________Round [" << NumberRound << "] _________________\n\n";
-    cout << "Player   Choice: " << PlayChoice << endl;
-    cout << "Computer Choice: " << CopChoice << endl;
+    cout << "Player   Choice: " << ChoiceToString(PlayChoice) << endl;
+    cout << "Computer Choice: " << ChoiceToString(CompChoice) << endl;
     cout << "Round Winner   : " << RoundResalt << endl;
     cout << "\n_________________________________________________________________\n\n";
-}string FinalWinner(stGameResults PlayComp)
+}
+
+string FinalWinner(stGameResults PlayComp)
 {
     if (PlayComp.Player.NumberWinPlay== PlayComp.Computer.NumberWinCom)
     {
@@ -112,7 +150,9 @@
         return "[Computer]";
     }
 
-}void ShowFinalGameResults(stGameResults GameResults)
+}
+
+void ShowFinalGameResults(stGameResults GameResults)
 {
     cout << "\n                __________________________________________________________________________________________\n\n";
     cout << "                                         +++ G a m e  O v e r +++                                           \n\n";
@@ -127,11 +167,15 @@
 
     cout << "\n                __________________________________________________________________________________________\n\n";
 
-}void ResetScreen()
+}
+
+void ResetScreen()
 {
     system("cls");
     system("color 0f");
-}void RestartGame(stGameResults& GameResults)
+}
+
+void RestartGame(stGameResults& GameResults)
 {
     GameResults.Round = 0;
 
@@ -142,7 +186,9 @@
     GameResults.Computer.NumberDrawCom = 0;
     GameResults.Computer.NumberLossCom = 0;
     GameResults.Computer.NumberWinCom = 0;
-}void StartRounds(stGameResults& GameResults)
+}
+
+void StartRounds(stGameResults& GameResults)
 {
     RestartGame(GameResults);
 
@@ -160,7 +206,9 @@
         Counter++;
 
     }
-}void StartGame()
+}
+
+void StartGame()
 {
     stGameResults GameResults;
     
@@ -176,7 +224,11 @@
         cin >> DoYouPlauAgain;
 
     } while (DoYouPlauAgain != 'N' && DoYouPlauAgain != 'n');
-}int main()
+}
+
+
+
+int main()
 {
     srand((unsigned)time(NULL));
 
